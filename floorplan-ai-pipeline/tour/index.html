@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>户型 3D 漫游 · floorplan-ai-pipeline</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="rail" aria-label="房间列表">
+        <header>
+          <p class="brand">floorplan-ai</p>
+          <h1>漫游导览</h1>
+          <p class="banner" id="demo-banner">加载户型说明…</p>
+          <p class="hint">点房间名跳转 · 拖动画布环绕 · Esc 返回导览位</p>
+        </header>
+        <nav id="room-list"></nav>
+        <footer>
+          <button type="button" id="btn-overview">总览环绕</button>
+          <p class="meta">模型：<code>models/scene.obj</code></p>
+        </footer>
+      </aside>
+      <main id="viewport">
+        <canvas id="c"></canvas>
+        <div id="hud">
+          <span id="mode-label">导览</span>
+          <button type="button" id="btn-return" hidden>返回路线</button>
+        </div>
+        <div id="status">加载中…</div>
+      </main>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+# Floorplan → 3D renovation → virtual tour pipeline
+# Intended local Windows path after clone: D:\workspace\floorplan-ai-pipeline
+
+project:
+  name: floorplan-ai-pipeline
+  local_windows_root: "D:\\workspace\\floorplan-ai-pipeline"
+
+paths:
+  vendor_dir: vendor
+  samples_dir: samples
+  outputs_dir: outputs
+  tour_dir: tour
+  prompts_dir: prompts
+
+deps:
+  blueprint3d:
+    repo: https://github.com/ashnomad/Blueprint3D.git
+    path: vendor/Blueprint3D
+  mengto_skills:
+    repo: https://github.com/MengTo/Skills.git
+    path: vendor/Skills
+    tour_skill: agent-skills/3d/3d-virtual-tour/SKILL.md
+  pascal:
+    npm: "@pascal-app/cli"
+    # Launch: npx @pascal-app/cli editor
+    # MCP: pascal mcp connect / Cursor marketplace plugin "Pascal"
+
+stage1_blueprint3d:
+  # Upstream Blueprint3D expects SplitFloor/SemaFloor checkpoints under
+  # vendor/Blueprint3D/{SplitFloor,SemaFloor}/checkpoints/. Those weights are
+  # NOT published on GitHub releases yet — use fallback geometry when missing.
+  python: python3
+  command: ForgeFloor/extruder.py
+  auto_args: ["--auto"]
+  fallback: json_extrude
+  wall_height_m: 2.8
+  wall_thickness_m: 0.12
+
+stage2_pascal:
+  # Natural-language furniture / wall edits via Pascal MCP + agent.
+  # This stage is agent-assisted: prompts live in prompts/.
+  editor_cmd: "npx --yes @pascal-app/cli editor"
+  skills:
+    - pascal-3d
+    - furniture-fit
+  prompt_files:
+    rebuild: prompts/01_rebuild_walls.md
+    furniture: prompts/02_place_furniture.md
+
+stage3_tour:
+  # Local Three.js tour scaffold (implements 3d-virtual-tour patterns).
+  # Agent can also regenerate from MengTo SKILL.md when a richer scene exists.
+  entry: tour/index.html
+  model_relpath: models/scene.obj
+  serve_port: 5180

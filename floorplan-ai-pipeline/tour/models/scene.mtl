@@ -1,0 +1,23 @@
+newmtl Floor
+Kd 0.85 0.84 0.80
+
+newmtl Wall
+Kd 0.92 0.91 0.88
+
+newmtl Furniture_desk
+Kd 0.55 0.40 0.28
+
+newmtl Furniture_chair
+Kd 0.25 0.28 0.32
+
+newmtl Furniture_sofa
+Kd 0.35 0.42 0.48
+
+newmtl Furniture_table
+Kd 0.60 0.45 0.30
+
+newmtl Furniture_box
+Kd 0.50 0.50 0.50
+
+newmtl Furniture_bed
+Kd 0.72 0.68 0.62
