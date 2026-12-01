@@ -194,6 +194,9 @@ def extrude_floorplan(
                 "newmtl Furniture_box",
                 "Kd 0.50 0.50 0.50",
                 "",
+                "newmtl Furniture_bed",
+                "Kd 0.72 0.68 0.62",
+                "",
             ]
         ),
         encoding="utf-8",
@@ -211,8 +214,15 @@ def extrude_floorplan(
         )
 
     rooms_path = output_dir / "rooms.json"
+    meta_out = {
+        "rooms": rooms,
+        "bounds": bounds,
+        "source": "json_extrude",
+        "banner": meta.get("banner"),
+        "name": meta.get("name"),
+    }
     rooms_path.write_text(
-        json.dumps({"rooms": rooms, "bounds": bounds, "source": "json_extrude"}, indent=2),
+        json.dumps(meta_out, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
 

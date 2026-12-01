@@ -124,6 +124,8 @@ async function loadRooms() {
     if (!res.ok) throw new Error(String(res.status));
     const data = await res.json();
     rooms = data.rooms || [];
+    const banner = document.getElementById("demo-banner");
+    if (banner && data.banner) banner.textContent = data.banner;
   } catch {
     rooms = [
       {
