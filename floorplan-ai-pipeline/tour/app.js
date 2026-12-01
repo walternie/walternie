@@ -12,13 +12,14 @@ const btnOverview = document.getElementById("btn-overview");
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setClearColor(0x1a1c1e, 1);
+renderer.setClearColor(0x2c3136, 1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x1a1c1e, 18, 42);
+scene.fog = new THREE.Fog(0x2c3136, 28, 60);
 
 const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 200);
-camera.position.set(8, 5, 12);
+// Start outside looking in — avoid first paint inside a dark corner.
+camera.position.set(12, 8, 14);
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
@@ -223,4 +224,12 @@ frame();
 
 await loadRooms();
 await loadModel();
-if (rooms[0]) selectRoom(rooms[0]);
+// Prefer 总览 / overview, not the first interior stop (can look like a black wall).
+const overview =
+  rooms.find((r) => r.id === "overview" || r.label.includes("总览")) || null;
+if (overview) {
+  selectRoom(overview);
+} else if (rooms[0]) {
+  // Keep exterior camera; only jump interior on explicit room click.
+  setStatus(`演示样例已加载 · 点左侧房间进入（非您的户型）`);
+}

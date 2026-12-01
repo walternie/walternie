@@ -19,6 +19,12 @@
   ],
   "rooms": [
     {
+      "id": "overview",
+      "label": "总览",
+      "position": [12, 8, 14],
+      "lookAt": [5.2, 1.0, 3.6]
+    },
+    {
       "id": "entry",
       "label": "玄关",
       "position": [1.2, 1.6, 5.8],

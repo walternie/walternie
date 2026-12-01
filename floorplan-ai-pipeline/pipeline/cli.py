@@ -39,6 +39,7 @@ def cmd_tour(args: argparse.Namespace) -> int:
     tour_root = paths.tour()
     port = args.port
     handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(tour_root))
+    socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer(("127.0.0.1", port), handler) as httpd:
         url = f"http://127.0.0.1:{port}/index.html"
         print(f"Tour server: {url}")
@@ -109,7 +110,7 @@ def build_parser() -> argparse.ArgumentParser:
     s1.set_defaults(func=cmd_stage1)
 
     t = sub.add_parser("tour", help="Serve tour/index.html")
-    t.add_argument("--port", type=int, default=5179)
+    t.add_argument("--port", type=int, default=5180)
     t.add_argument("--job", default="latest")
     t.add_argument("--no-open", action="store_true")
     t.set_defaults(func=cmd_tour)
@@ -120,7 +121,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--job", default="latest")
     r.add_argument("--force-fallback", action="store_true")
     r.add_argument("--serve-tour", action="store_true")
-    r.add_argument("--port", type=int, default=5179)
+    r.add_argument("--port", type=int, default=5180)
     r.add_argument("--no-open", action="store_true")
     r.set_defaults(func=cmd_run)
 

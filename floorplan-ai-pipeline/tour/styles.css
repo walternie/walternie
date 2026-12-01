@@ -59,6 +59,17 @@ body {
   line-height: 1.45;
 }
 
+.banner {
+  margin: 0.6rem 0 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(196, 163, 90, 0.45);
+  background: rgba(196, 163, 90, 0.14);
+  color: #f0e2bd;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  border-radius: 8px;
+}
+
 #room-list {
   display: flex;
   flex-direction: column;

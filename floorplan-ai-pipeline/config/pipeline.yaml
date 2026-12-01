@@ -52,4 +52,4 @@ stage3_tour:
   # Agent can also regenerate from MengTo SKILL.md when a richer scene exists.
   entry: tour/index.html
   model_relpath: models/scene.obj
-  serve_port: 5179
+  serve_port: 5180
