@@ -1,0 +1,27 @@
+# Local deps & generated artifacts
+vendor/Blueprint3D/
+vendor/Skills/
+vendor/pascal/
+outputs/**
+!outputs/.gitkeep
+tour/models/**
+!tour/models/.gitkeep
+tour/node_modules/
+__pycache__/
+*.pyc
+.Python
+.venv/
+venv/
+.env
+.DS_Store
+*.obj
+*.mtl
+*.glb
+*.gltf
+*.csv
+!samples/**
+
+# Pascal / Node local state
+.pascal/
+node_modules/
+npm-debug.log*

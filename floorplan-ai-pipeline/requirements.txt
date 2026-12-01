@@ -1,0 +1,16 @@
+# Only needed for Blueprint3D neural inference (optional).
+# Fallback JSON → OBJ path needs the Python stdlib only.
+torch
+torchvision
+numpy
+matplotlib
+opencv-python
+pillow
+pyvista
+scikit-image
+tqdm
+pandas
+albumentations
+scipy
+scikit-learn
+PyYAML
