@@ -7,6 +7,8 @@ description: Run the article-style floorplan → 3D structure → Pascal furnitu
 
 Project root: `floorplan-ai-pipeline/` (local Windows: `D:\workspace\floorplan-ai-pipeline`).
 
+Related memory (whole-home / 14-2-902 cloud clone): `house-renovation-agent/` — read `AGENTS.md` and `memory/profile.md` before changing renovation decisions. Day-to-day greybox visualization is **room-canvas**, not this tour.
+
 ## Stages
 
 1. **Structure** — `python -m pipeline stage1`
