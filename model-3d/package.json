@@ -1,0 +1,18 @@
+{
+  "name": "model-3d",
+  "private": true,
+  "type": "module",
+  "description": "3D建模 智能体: export apartment 14-2-902 room dimensions in metres",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "agent-sdk dev"
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.8.8",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "6.0.3"
+  }
+}
