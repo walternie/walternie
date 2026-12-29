@@ -62,3 +62,13 @@ floorplan-ai-pipeline/
 
 - 真装修仍需实测尺寸；本流水线用于布局预览与 Agent 协作。
 - Profile 仓库根目录的 `README.md` 保持不变；本项目独立在子目录。
+
+## 相关：装修云端克隆记忆
+
+户型 **14-2-902** / 全屋定制 / 软装边界 / 会话索引已固化在同仓：
+
+- [`../house-renovation-agent/`](../house-renovation-agent/) — 可独立继续工作的云端克隆入口
+- 规范：[`../house-renovation-agent/AGENTS.md`](../house-renovation-agent/AGENTS.md)
+- 画像：[`../house-renovation-agent/memory/profile.md`](../house-renovation-agent/memory/profile.md)
+
+长期灰模真源是 **room-canvas**（非本目录 tour）；本流水线保留为早期 2D→3D 试验与 OBJ/tour 路径。
